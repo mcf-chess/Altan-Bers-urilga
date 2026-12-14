@@ -1,0 +1,171 @@
+/* =====================================================================
+   03. НҮҮР ХЭСЭГ
+   Гялалзах Алтан Бэрс, шатрын хөлөг, зул гэрэл, бөмбөлөг, салют.
+   ===================================================================== */
+
+/* ---------- 1. Нүүрийн хайрцаг ---------- */
+.nuur {
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding: 120px 0 40px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(217,178,90,.18), transparent 70%),
+    linear-gradient(180deg, var(--nogoon-har), var(--nogoon) 45%);
+}
+.nuur .wrap { display: grid; justify-items: center; text-align: center; gap: 6px; z-index: 2; }
+
+/* Салют буудах зураг (canvas) — бичгийн ард */
+#salut { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* ---------- 2. Дугтуй нээгдэхэд нүүрийн зүйлс ээлжээр гарч ирнэ ---------- */
+.nuur .wrap > * {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 1.2s var(--zuulun), transform 1.2s var(--zuulun);
+  transition-delay: calc(var(--d, 0) * 140ms + 200ms);
+}
+body.neegdsen .nuur .wrap > * { opacity: 1; transform: none; }
+
+.holboo-ner { font-family: var(--useg-garchig); color: var(--alt); font-size: 15px; letter-spacing: 1.2px; margin-bottom: 6px; }
+
+/* ---------- 3. Шатрын хөлөг + Алтан Бэрс ---------- */
+.tavtsan { position: relative; width: min(92vw, 560px); display: grid; justify-items: center; }
+
+/* алс руу уусах гэрэлтэй хөлөг */
+.hulug {
+  position: absolute; left: 50%; bottom: -6%; width: 150%; aspect-ratio: 1; z-index: 0;
+  transform: translateX(-50%) perspective(700px) rotateX(68deg); transform-origin: 50% 100%;
+  background: conic-gradient(rgba(217,178,90,.32) 25%, rgba(3,21,16,.5) 0 50%, rgba(217,178,90,.32) 0 75%, rgba(3,21,16,.5) 0) 0 0 / 12.5% 12.5%;
+  border: 1px solid rgba(217,178,90,.5);
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 100%, #000 30%, transparent 72%);
+          mask: radial-gradient(ellipse 50% 50% at 50% 100%, #000 30%, transparent 72%);
+}
+
+/* Алтан Бэрс */
+.bers {
+  position: relative; z-index: 1;
+  width: min(60vw, 330px); aspect-ratio: 637 / 794; margin: 4px 0 8px;
+  animation: bers-hovoh 7s ease-in-out infinite, bers-tuya 3.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+.bers > img { width: 100%; height: 100%; }
+@keyframes bers-hovoh { 50% { transform: translateY(-10px); } }
+/* алтан туяа хүчтэй–сул болж амьсгална */
+@keyframes bers-tuya {
+  0%, 100% { filter: drop-shadow(0 22px 30px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(240,200,110,.25)); }
+  50%      { filter: drop-shadow(0 22px 30px rgba(0,0,0,.6)) drop-shadow(0 0 48px rgba(255,215,120,.55)); }
+}
+/* ард нь гэрэлт хүрээ */
+.bers::before {
+  content: ""; position: absolute; inset: -18% -25%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(255,214,120,.28), transparent 70%);
+  animation: arin-gerel 3.5s ease-in-out infinite;
+}
+@keyframes arin-gerel { 50% { transform: scale(1.12); opacity: .6; } }
+/* алтан гадаргуу дээгүүр гүйх гэрэл (2 давхар) */
+.bers .gerel {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(../images/bers.webp) center / contain no-repeat;
+          mask: url(../images/bers.webp) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,250,225,.95) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: 150% 0;
+  mix-blend-mode: overlay;
+  animation: gerel-guilt 4s ease-in-out 1s infinite;
+}
+.bers .gerel.hoyor {
+  mix-blend-mode: screen; opacity: .45;
+  background-image: linear-gradient(75deg, transparent 44%, rgba(255,236,170,.9) 50%, transparent 56%);
+  animation-delay: 3s; animation-duration: 5.5s;
+}
+@keyframes gerel-guilt { 0% { background-position: 150% 0; } 55%, 100% { background-position: -60% 0; } }
+
+/* гялс гэх одон гялбаа (JavaScript үүсгэнэ) */
+.od-gyalbaa {
+  position: absolute; width: var(--hemjee, 22px); height: var(--hemjee, 22px);
+  margin: calc(var(--hemjee, 22px) / -2) 0 0 calc(var(--hemjee, 22px) / -2);
+  pointer-events: none; z-index: 2;
+  background: radial-gradient(circle, #fff 0 8%, rgba(255,236,170,.9) 14%, transparent 40%);
+  animation: gyalss 1.1s ease-in-out forwards;
+}
+.od-gyalbaa::before, .od-gyalbaa::after {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+  background: linear-gradient(transparent, #fff, transparent);
+}
+.od-gyalbaa::after { transform: rotate(90deg); }
+@keyframes gyalss {
+  0%   { transform: scale(0) rotate(0deg); opacity: 0; }
+  45%  { transform: scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+
+/* ---------- 4. Гарчиг ---------- */
+.garchig {
+  position: relative; z-index: 1;
+  font-size: clamp(44px, 9vw, 92px); letter-spacing: 2px; margin-top: 18px;
+  background: linear-gradient(180deg, #fff3c9 0%, #e2bd66 48%, #a77f2c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.garchig.on { font-size: clamp(52px, 11vw, 110px); margin-top: -4px; }
+.nuur .tailbar { font-family: var(--useg-gozo); font-style: italic; font-size: clamp(19px, 2.6vw, 24px); color: var(--buudeg); max-width: 560px; margin: 10px 0 0; }
+.shine-on-mend {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+  font-family: var(--useg-garchig); font-size: clamp(16px, 2.2vw, 19px); letter-spacing: 1px; color: var(--alt-tsaivar);
+}
+.shine-on-mend .pc { color: var(--ulaan); filter: drop-shadow(0 0 6px rgba(179,54,47,.6)); }
+
+/* доош гүйлгэх тэмдэг */
+.doosh {
+  margin-top: 28px; color: var(--alt); text-decoration: none; font-size: 13px; opacity: .85;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.doosh i { width: 1px; height: 34px; background: linear-gradient(var(--alt), transparent); animation: doosh 2.2s ease-in-out infinite; }
+@keyframes doosh {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---------- 5. Зул гэрэл (дээд талын гэрэлт утас) ---------- */
+.zul { position: absolute; top: 0; left: 0; right: 0; height: 110px; z-index: 2; pointer-events: none; }
+.zul svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zul path { fill: none; stroke: rgba(217,178,90,.55); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.zul .chiiden {
+  position: absolute; width: 8px; height: 11px; margin: -2px 0 0 -4px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--ungu); box-shadow: 0 0 10px 2px var(--ungu);
+  animation: anivchih 2.4s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes anivchih { 50% { opacity: .35; box-shadow: 0 0 3px 0 var(--ungu); } }
+
+/* ---------- 6. Өлгөөтэй шинэ жилийн бөмбөлөг ---------- */
+.bumbulguud { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; }
+.bumbulug {
+  position: absolute; top: 0;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; animation: naigah 6s ease-in-out infinite;
+}
+.bumbulug::before { content: ""; width: 1px; height: var(--urt); background: linear-gradient(transparent, var(--alt)); }
+.bumbulug b {
+  position: relative; display: grid; place-items: center;
+  width: var(--hemjee); height: var(--hemjee); margin-top: 4px; border-radius: 50%;
+  font-size: calc(var(--hemjee) * .46); color: #6b4a12;
+  background: radial-gradient(circle at 32% 28%, #fff4c8, #e0b85a 40%, #8a6420 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,.45), 0 0 26px rgba(217,178,90,.25);
+}
+.bumbulug.ulaan b { color: #f3dc98; background: radial-gradient(circle at 32% 28%, #f2a49a, #b3362f 45%, #5e140f 100%); box-shadow: 0 8px 20px rgba(0,0,0,.45), 0 0 22px rgba(179,54,47,.35); }
+.bumbulug b::before { content: ""; position: absolute; top: -6px; width: 28%; height: 8px; border-radius: 2px; background: linear-gradient(#b8923f, #7d5b1d); }
+@keyframes naigah { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* ---------- 7. Шатрын нүдэн тууз ---------- */
+.nudnii-tuuz {
+  position: relative; z-index: 2; height: 22px; opacity: .55;
+  background: conic-gradient(var(--alt) 25%, var(--nogoon-har) 0 50%, var(--alt) 0 75%, var(--nogoon-har) 0) 0 0 / 22px 22px;
+}
+
+/* ---------- 8. Жижиг утсанд ---------- */
+@media (max-width: 640px) {
+  .nuur { padding-top: 96px; }
+  .bumbulug.utsand-nuuh { display: none; }
+  .bumbulug::before { height: calc(var(--urt) * .4); }
+  .bumbulug b { width: calc(var(--hemjee) * .8); height: calc(var(--hemjee) * .8); }
+}
