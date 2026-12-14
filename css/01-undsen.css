@@ -1,0 +1,118 @@
+/* =====================================================================
+   01. ҮНДСЭН ЗАГВАР
+   Бүх хуудсанд хэрэглэгдэх өнгө, үсэг, нийтлэг зүйлс.
+   ===================================================================== */
+
+/* ---------- 1. Өнгөнүүд ----------
+   Өнгө солих бол зөвхөн ЭНД солино. Бусад газар эдгээр нэрээр дууддаг. */
+:root {
+  color-scheme: dark;
+  --nogoon:        #06231b;  /* үндсэн хар ногоон дэвсгэр */
+  --nogoon-2:      #0a2f25;  /* арай цайвар ногоон (ээлжилсэн хэсгүүдэд) */
+  --nogoon-har:    #031510;  /* хамгийн бараан ногоон */
+  --alt:           #d9b25a;  /* алтан */
+  --alt-tsaivar:   #f3dc98;  /* цайвар алтан (гарчиг) */
+  --ulaan:         #b3362f;  /* шинэ жилийн улаан (маш бага хэрэглэнэ) */
+  --tsagaan:       #efe6cf;  /* үндсэн бичгийн өнгө */
+  --buudeg:        #b9ad8e;  /* бүдэг бичиг */
+  --shugam:        rgba(217, 178, 90, .35);  /* нарийн алтан шугам */
+  --hulgiin-nud:   rgba(217, 178, 90, .06);  /* шатрын хөлгийн бүдэг нүд */
+
+  /* Үсгийн хэлбэрүүд */
+  --useg-garchig: Forum, "Cormorant Garamond", Georgia, serif;
+  --useg-gozo:    "Cormorant Garamond", Georgia, serif;
+  --useg-engiin:  Montserrat, system-ui, sans-serif;
+
+  /* Зөөлөн хөдөлгөөний хурд */
+  --zuulun: cubic-bezier(.22, .8, .24, 1);
+}
+
+/* ---------- 2. Ерөнхий тохиргоо ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--nogoon);
+  color: var(--tsagaan);
+  font: 16px/1.65 var(--useg-engiin);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+
+/* ---------- 3. Гарчиг ---------- */
+h1, h2, h3 {
+  font-family: var(--useg-garchig);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.08;
+  color: var(--alt-tsaivar);
+}
+h2 { font-size: clamp(30px, 5vw, 44px); text-align: center; }
+
+/* ---------- 4. Хэсгийн хайрцаг ---------- */
+.wrap    { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; }
+section  { padding: 88px 0; position: relative; overflow: hidden; }
+.tsaivar { background: var(--nogoon-2); }   /* ээлжилсэн цайвар хэсэг */
+
+/* Шатрын хөлгийн бүдэг хээтэй дэвсгэр */
+.hulug-hee::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: conic-gradient(var(--hulgiin-nud) 25%, transparent 0 50%, var(--hulgiin-nud) 0 75%, transparent 0) 0 0 / 88px 88px;
+  -webkit-mask: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+          mask: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ---------- 5. Гарчгийн доорх чимэглэл (— ♞ —) ---------- */
+.chimeg {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 18px auto 34px; max-width: 360px;
+  color: var(--alt); font-size: 26px; line-height: 1;
+}
+.chimeg::before, .chimeg::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--alt));
+}
+.chimeg::after { background: linear-gradient(270deg, transparent, var(--alt)); }
+
+/* ---------- 6. Шатрын дүрс (SVG икон) ---------- */
+.pc {
+  width: 1em; height: 1em;
+  fill: currentColor;
+  display: inline-block; vertical-align: -.12em; flex: none;
+}
+
+/* ---------- 7. Товч ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 22px;
+  border: 1px solid var(--alt); background: transparent; color: var(--alt-tsaivar);
+  font: 500 14px var(--useg-engiin); text-decoration: none; cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.btn:hover, .btn.duurgesen { background: var(--alt); color: #1c1406; }
+.btn.duurgesen:hover { background: var(--alt-tsaivar); }
+.btn:focus-visible { outline: 2px solid var(--alt-tsaivar); outline-offset: 3px; }
+
+/* ---------- 8. Гүйлгэхэд зөөлөн гарч ирэх ----------
+   "garch-ireh" ангитай зүйлс дэлгэцэнд орж ирэхэд зөөлөн гарна. */
+.garch-ireh {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 1s var(--zuulun), transform 1s var(--zuulun);
+}
+.garch-ireh.haragdsan { opacity: 1; transform: none; }
+
+/* ---------- 9. Цас орох зураг (canvas) ---------- */
+#tsas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3;
+}
+main { position: relative; z-index: 2; }
+
+/* ---------- 10. Хөдөлгөөн хүсэхгүй хүмүүст бүгдийг зогсооно ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .garch-ireh { opacity: 1; transform: none; }
+}
