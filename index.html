@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║   АЛТАН БЭРС 2026 — ОНЛАЙН УРИЛГА                          ║
+  ║   Монголын Шатрын Холбоо                                   ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║   Хавтаснууд:                                              ║
+  ║     index.html  → хуудасны бүтэц (энэ файл)                ║
+  ║     css/        → загвар, өнгө (хэсэг бүр тусдаа файл)     ║
+  ║     js/         → хөдөлгөөн, үйлдэл (тус бүр тусдаа файл)  ║
+  ║     images/     → зургууд                                  ║
+  ║     music/      → дуу                                      ║
+  ║                                                            ║
+  ║   Огноо, хөтөлбөр, дуу солих бол → js/01-tohirgoo.js       ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алтан Бэрс 2026 · Урилга</title>
+  <meta name="claude:search" content="Албан ёсны шагнал гардуулах ёслолын онлайн урилга. Алтан тууз, лацтай дугтуйг нээхэд дуу эгшиглэж, гялалзсан алтан сүлд дүрс, салют, зул гэрэл, урилгын бичиг, шатрын цаг хэлбэртэй тоолуур, хөтөлбөр гарч ирнэ. Хар ногоон, алтан өнгөтэй шинэ жилийн урилгын хуудас.">
+  <meta name="theme-color" content="#06231b">
+  <meta name="robots" content="noindex">
+
+  <!-- Үсгийн хэлбэрүүд (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap&subset=cyrillic">
+
+  <!-- Загварын файлууд (дарааллаар нь) -->
+  <link rel="stylesheet" href="css/01-undsen.css">
+  <link rel="stylesheet" href="css/02-duguit.css">
+  <link rel="stylesheet" href="css/03-nuur.css">
+  <link rel="stylesheet" href="css/04-hesguud.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ШАТРЫН ДҮРСҮҮД (нэг удаа зурж, бүх газар дахин хэрэглэнэ)
+       pK = ноён   pQ = бэрс   pR = тэрэг
+       pB = тэмээ  pN = морь   pP = хүү
+     Хэрэглэх нь:  <svg class="pc"><use href="#pN"/></svg>
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="pK" viewBox="0 0 45 45"><path d="M21 2h3v4h4v3h-4v4.2c1.2.4 2 1.4 2.3 2.6 1.6-1.5 3.6-2.4 5.9-2.4 4.6 0 7.8 3.6 7.3 8-.4 3.4-2.6 6.4-5.5 8.6H10.9c-2.9-2.2-5.1-5.2-5.5-8.6-.5-4.4 2.7-8 7.3-8 2.3 0 4.3.9 5.9 2.4.3-1.2 1.1-2.2 2.3-2.6V9h-4V6h4z"/><path d="M11 31.5h23l1.6 4.5H9.4zM7.5 38h30v4.5h-30z"/></symbol>
+<symbol id="pQ" viewBox="0 0 45 45"><circle cx="5.5" cy="11" r="3"/><circle cx="14" cy="7" r="3"/><circle cx="22.5" cy="5.5" r="3"/><circle cx="31" cy="7" r="3"/><circle cx="39.5" cy="11" r="3"/><path d="M6.5 14l4.5 16h23l4.5-16-7.2 8.5L30 9.8l-5.3 11.4L22.5 8.5l-2.2 12.7L15 9.8l-1.3 12.7z"/><path d="M11 31.5h23l1.6 4.5H9.4zM7.5 38h30v4.5h-30z"/></symbol>
+<symbol id="pR" viewBox="0 0 45 45"><path d="M10 5h5v4h4.5V5h6v4H30V5h5v9l-4 3H14l-4-3z"/><path d="M15 18.5h15l1.5 12h-18z"/><path d="M12 31.5h21l1.6 4.5H10.4zM7.5 38h30v4.5h-30z"/></symbol>
+<symbol id="pB" viewBox="0 0 45 45"><circle cx="22.5" cy="5" r="2.8"/><path d="M22.5 8.5c-5.5 4-8.5 9-8.5 13.5 0 3.6 2.4 6 8.5 6s8.5-2.4 8.5-6c0-4.5-3-9.5-8.5-13.5zm1 5.3l1.8 1.3-4.6 6.3-1.8-1.3z" fill-rule="evenodd"/><path d="M15 29h15l-1 3H16zM13 33.5h19l1.6 2.5H11.4zM7.5 38h30v4.5h-30z"/></symbol>
+<symbol id="pN" viewBox="0 0 45 45"><path d="M24 4l1.5 4.2c7.2 1.4 12 7.5 12 16.5V36H13.5c0-5 1.8-8.2 5.6-11.2 1.6-1.3 2.3-2.8 2.2-4.6-1.6 1.7-3.6 2.6-6 2.8l-3.2 2.7c-1 .8-2.4.7-3.2-.3L7.1 23.4c-.7-.9-.8-2.1-.1-3l6.5-8.7c1.4-1.9 3-3.2 5-4L20 4.5l1.6 2.7zM17.2 13.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z" fill-rule="evenodd"/><path d="M7.5 38h30v4.5h-30z"/></symbol>
+<symbol id="pP" viewBox="0 0 45 45"><circle cx="22.5" cy="10" r="5.6"/><path d="M17 17h11l-1 2.6h-1.5c.3 4 2 8.2 4.8 11.4H14.7c2.8-3.2 4.5-7.4 4.8-11.4H18zM12 32.5h21l1.6 3.5H10.4zM7.5 38h30v4.5h-30z"/></symbol>
+</svg>
+
+<!-- Цас орох зураг -->
+<canvas id="tsas" aria-hidden="true"></canvas>
+
+<!-- Дуу (дугтуй нээхэд эхэлнэ) -->
+<audio id="hugjim" preload="auto" loop></audio>
+<button id="hugjim-tovch" aria-label="Дууг унтраах / асаах">
+  <svg class="daguu-asaa" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg class="daguu-unt" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2"/></svg>
+</button>
+
+
+<!-- ============================================================
+     1. ДУГТУЙ  — хамгийн түрүүнд харагдана
+     ============================================================ -->
+<div id="duguit-delgets">
+  <div class="duguit-hairtsag">
+
+    <div class="duguit-deed">
+      <div class="egnee"><svg class="pc"><use href="#pR"/></svg><svg class="pc"><use href="#pN"/></svg><svg class="pc"><use href="#pB"/></svg><svg class="pc"><use href="#pQ"/></svg><svg class="pc"><use href="#pK"/></svg><svg class="pc"><use href="#pB"/></svg><svg class="pc"><use href="#pN"/></svg><svg class="pc"><use href="#pR"/></svg></div>
+      Монголын Шатрын Холбоо
+    </div>
+
+    <div class="duguit-3d">
+      <div class="duguit" id="duguit">
+        <div class="tuya"></div>
+        <div class="ar tsaas"></div>
+
+        <!-- Дотор байгаа урилгын карт -->
+        <div class="urilga-kart">
+          <div class="egnee"><svg class="pc"><use href="#pR"/></svg><svg class="pc"><use href="#pN"/></svg><svg class="pc"><use href="#pB"/></svg><svg class="pc"><use href="#pQ"/></svg><svg class="pc"><use href="#pK"/></svg><svg class="pc"><use href="#pB"/></svg><svg class="pc"><use href="#pN"/></svg><svg class="pc"><use href="#pR"/></svg></div>
+          <img src="images/bers.webp" alt="" width="637" height="794">
+          <div class="ner1">АЛТАН БЭРС</div>
+          <div class="ner2">2026</div>
+          <div class="zochin" data-ner="Эрхэм хүндэт {ner} Танаа">Эрхэм хүндэт зочин Танаа</div>
+          <div class="ognoo">2026.12.20 · 18:00 · Их Тэнгэрийн ам</div>
+        </div>
+
+        <!-- Урд талын халаас -->
+        <div class="urd">
+          <div class="hel tsaas"></div>
+          <svg class="oyodol" viewBox="0 0 100 70" preserveAspectRatio="none">
+            <polyline points="0,0 50,39.2 100,0" stroke-width="1.2" opacity=".85"/>
+            <polyline points="3,4.5 50,41.5 97,4.5" stroke-width=".8" opacity=".35"/>
+            <rect x="2" y="2.8" width="96" height="65.2" stroke-width=".8" opacity=".3"/>
+          </svg>
+          <div class="tuuz"></div>
+          <span class="bulan zuun"></span><span class="bulan baruun"></span>
+          <div class="hayag" data-ner="Эрхэм хүндэт {ner} Танаа">Эрхэм хүндэт зочин Танаа</div>
+          <div class="hee"></div>
+        </div>
+
+        <!-- Дээд хавтас -->
+        <div class="havtas">
+          <div class="gadna tsaas">
+            <svg class="oyodol" viewBox="0 0 100 60" preserveAspectRatio="none">
+              <polyline points="1,1 50,58.5 99,1" stroke-width="1.4" opacity=".95"/>
+              <polyline points="8,2.5 50,52 92,2.5" stroke-width=".8" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="dotor"></div>
+        </div>
+
+        <div class="gyalbaa"></div>
+
+        <!-- Лац: энэ дээр дарахад дугтуй нээгдэнэ -->
+        <button class="lats" id="lats" aria-label="Урилгаа нээх">
+          <span class="lav"></span>
+          <span class="tamga-dugui"><img src="images/bers.webp" alt=""></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="duguit-zaavar"><i></i>Лацан дээр дарж урилгаа нээнэ үү<i></i></div>
+  </div>
+</div>
+
+
+<main>
+
+<!-- ============================================================
+     2. НҮҮР ХЭСЭГ — Алтан Бэрс
+     ============================================================ -->
+<section class="nuur" id="nuur">
+  <canvas id="salut" aria-hidden="true"></canvas>
+  <div class="zul" id="zul" aria-hidden="true"></div>
+
+  <div class="bumbulguud" aria-hidden="true">
+    <div class="bumbulug"                    style="left:6%;  --urt:96px;  --hemjee:58px; animation-delay:-1s"><b><svg class="pc"><use href="#pK"/></svg></b></div>
+    <div class="bumbulug ulaan utsand-nuuh"  style="left:20%; --urt:44px;  --hemjee:38px; animation-delay:-3s"><b><svg class="pc"><use href="#pN"/></svg></b></div>
+    <div class="bumbulug ulaan utsand-nuuh"  style="right:20%;--urt:58px;  --hemjee:42px; animation-delay:-2s"><b><svg class="pc"><use href="#pB"/></svg></b></div>
+    <div class="bumbulug"                    style="right:6%; --urt:124px; --hemjee:52px; animation-delay:-4s"><b><svg class="pc"><use href="#pQ"/></svg></b></div>
+  </div>
+
+  <div class="wrap">
+    <div class="holboo-ner" style="--d:0">МОНГОЛЫН ШАТРЫН ХОЛБОО</div>
+    <div class="tavtsan" style="--d:1">
+      <div class="hulug"></div>
+      <div class="bers" id="bers">
+        <img src="images/bers.webp" alt="Алтан Бэрс — шагналын сүлд дүрс" width="637" height="794">
+        <span class="gerel"></span>
+        <span class="gerel hoyor"></span>
+      </div>
+    </div>
+    <h1 class="garchig" style="--d:2">АЛТАН БЭРС</h1>
+    <h1 class="garchig on" style="--d:3">2026</h1>
+    <p class="tailbar" style="--d:4">Тэргүүн дээд шагнал гардуулах ёслолын ажиллагаа</p>
+    <div class="shine-on-mend" style="--d:5"><svg class="pc"><use href="#pK"/></svg> Шинэ оны мэнд хүргэе <svg class="pc"><use href="#pK"/></svg></div>
+    <a class="doosh" href="#urilga" style="--d:6">Урилга<i></i></a>
+  </div>
+</section>
+
+<div class="nudnii-tuuz" aria-hidden="true"></div>
+
+
+<!-- ============================================================
+     3. УРИЛГЫН БИЧИГ
+     ============================================================ -->
+<section id="urilga" class="hulug-hee">
+  <div class="wrap">
+    <div class="bichig garch-ireh">
+      <span class="bulan" style="top:18px; left:20px"><svg class="pc"><use href="#pR"/></svg></span>
+      <span class="bulan" style="top:18px; right:20px"><svg class="pc"><use href="#pR"/></svg></span>
+      <span class="bulan" style="bottom:18px; left:20px"><svg class="pc"><use href="#pP"/></svg></span>
+      <span class="bulan" style="bottom:18px; right:20px"><svg class="pc"><use href="#pP"/></svg></span>
+
+      <p class="handlaga" data-ner="Эрхэм хүндэт {ner} Танаа,">Эрхэм хүндэт зочин Танаа,</p>
+
+      <p class="ugulber">Хөлөгт ухааны гайхамшгийг түгээн дэлгэрүүлж, оюуны спортын оргилд хүрсэн оны шилдгүүдээ алдаршуулах Монголын Шатрын Холбооны <b>«Алтан Бэрс 2026»</b> тэргүүн дээд шагнал гардуулах ёслол, хүндэтгэлийн үдэшлэгт хүрэлцэн саатахыг урьж байна.</p>
+
+      <div class="chimeg"><svg class="pc"><use href="#pN"/></svg></div>
+
+      <p class="ugulber ereel">Шинэ ондоо юу санасан есөн цагаан хүсэл тань сэтгэлчлэн бүтэхийн өлзийтэй ерөөлийг өргөн дэвшүүлье.</p>
+
+      <div class="ilgeegch">
+        <span>Гүнээ хүндэтгэсэн,</span>
+        <strong>Монголын Шатрын Холбоо</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4. ХЭЗЭЭ, ХААНА + ШАТРЫН ЦАГ
+     ============================================================ -->
+<section id="hezee" class="tsaivar">
+  <div class="wrap">
+    <h2 class="garch-ireh">Хэзээ, хаана</h2>
+    <div class="chimeg"><svg class="pc"><use href="#pB"/></svg></div>
+
+    <div class="hezee garch-ireh">
+      <div><div class="ner">Огноо</div>     <div class="utga">12 / 20</div>                <div class="nemelt">2026 он · Ням гараг</div></div>
+      <div><div class="ner">Эхлэх цаг</div> <div class="utga">18:00</div>                  <div class="nemelt">цагаас</div></div>
+      <div><div class="ner">Газар</div>     <div class="utga jijig">Их Тэнгэрийн ам</div>  <div class="nemelt">Улаанбаатар хот</div></div>
+    </div>
+
+    <!-- Шатрын цаг: зүүн тал = ёслол хүртэл, баруун тал = шинэ он хүртэл -->
+    <div class="shatriin-tsag garch-ireh">
+      <div class="tovch zuun"></div><div class="tovch baruun"></div>
+      <div class="bie">
+        <div class="nuur-tal idevhtei"><div class="ner">Ёслол эхлэхэд</div>  <div class="too" id="tsag-yoslol">–</div> <div class="negj">өдөр · цаг · мин · сек</div></div>
+        <div class="nuur-tal">         <div class="ner">2027 он гарахад</div><div class="too" id="tsag-shine-on">–</div><div class="negj">өдөр · цаг · мин · сек</div></div>
+      </div>
+    </div>
+
+    <div class="tovchnuud garch-ireh">
+      <button class="btn duurgesen" id="huanli-tovch">Хуанлидаа нэмэх</button>
+      <a class="btn" id="gazriin-zurag" target="_blank" rel="noopener">Газрын зураг харах</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. ХОЛБОО БАРИХ
+     ============================================================ -->
+<section id="holboo" class="tsaivar">
+  <div class="wrap">
+    <h2 class="garch-ireh">Холбоо барих</h2>
+    <div class="chimeg"><svg class="pc"><use href="#pK"/></svg></div>
+    <div class="holboo garch-ireh">
+      <div class="alban">Монголын Шатрын Холбооны Ерөнхий нарийн бичгийн даргын үүргийг түр орлон гүйцэтгэгч</div>
+      <div class="hun">С.Ган-Од</div>
+      <a class="utas" href="tel:+97699994193">+976 9999 4193</a><br>
+      <a class="btn" href="tel:+97699994193">Залгах</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     7. ХӨЛ
+     ============================================================ -->
+<div class="nudnii-tuuz" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <div class="ner">Монголын Шатрын Холбоо</div>
+    <p>Mongolian Chess Federation</p>
+    <div class="chimeg"><svg class="pc"><use href="#pK"/></svg></div>
+    <p class="mend">Шинэ оны мэнд хүргэе!</p>
+    <p>Таныг хүндэтгэлтэйгээр хүлээж байна.</p>
+  </div>
+</footer>
+
+</main>
+
+
+<!-- ============================================================
+     JAVASCRIPT ФАЙЛУУД (дарааллаар нь ажиллана)
+     ============================================================ -->
+<script src="js/01-tohirgoo.js"></script>
+<script src="js/02-ner.js"></script>
+<script src="js/03-hutulbur.js"></script>
+<script src="js/04-shatriin-tsag.js"></script>
+<script src="js/05-hugjim.js"></script>
+<script src="js/06-duguit.js"></script>
+<script src="js/07-bers-gyalbaa.js"></script>
+<script src="js/08-zul-gerel.js"></script>
+<script src="js/09-salut.js"></script>
+<script src="js/10-tsas.js"></script>
+<script src="js/11-garch-ireh.js"></script>
+</body>
+</html>

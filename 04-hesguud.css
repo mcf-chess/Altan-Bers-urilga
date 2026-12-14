@@ -1,0 +1,112 @@
+/* =====================================================================
+   04. ДООД ХЭСГҮҮД
+   Урилгын бичиг → Хэзээ, хаана → Хөтөлбөр → Холбоо барих → Хөл
+   ===================================================================== */
+
+/* ---------- 1. Урилгын бичиг ---------- */
+.bichig {
+  position: relative; max-width: 720px; margin: 0 auto; text-align: center;
+  padding: clamp(40px, 6vw, 68px) clamp(22px, 6vw, 64px);
+  background: linear-gradient(180deg, rgba(6,35,27,.92), rgba(3,21,16,.92));
+  border: 1px solid var(--shugam);
+}
+.bichig::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(217,178,90,.18); pointer-events: none; }
+.bichig .bulan { position: absolute; color: var(--alt); font-size: 20px; line-height: 1; opacity: .85; }
+.bichig .handlaga { font-family: var(--useg-gozo); font-size: clamp(24px, 3.6vw, 32px); font-weight: 600; color: var(--alt-tsaivar); margin: 0 0 18px; }
+.bichig .ugulber { font-family: var(--useg-gozo); font-size: clamp(19px, 2.3vw, 22px); line-height: 1.6; margin: 0 auto; max-width: 560px; }
+.bichig .ugulber b { color: var(--alt-tsaivar); font-weight: 600; }
+.bichig .ereel { font-style: italic; color: var(--buudeg); }
+.bichig .ilgeegch { margin-top: 38px; display: grid; justify-items: center; gap: 6px; }
+.bichig .ilgeegch span { font-family: var(--useg-gozo); font-style: italic; font-size: 20px; }
+.bichig .ilgeegch strong { font: 400 clamp(24px, 3.4vw, 30px)/1.1 var(--useg-garchig); color: var(--alt-tsaivar); }
+
+/* ---------- 2. Хэзээ, хаана ---------- */
+.hezee {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--shugam); border-bottom: 1px solid var(--shugam);
+}
+.hezee > div { padding: 30px 14px; text-align: center; }
+.hezee > div + div { border-left: 1px solid var(--shugam); }
+.hezee .ner { font-size: 13px; color: var(--buudeg); }
+.hezee .utga { font: 400 clamp(30px, 5vw, 48px)/1.1 var(--useg-garchig); color: var(--alt-tsaivar); margin: 6px 0 2px; }
+.hezee .utga.jijig { font-size: clamp(26px, 4vw, 38px); }
+.hezee .nemelt { font-family: var(--useg-gozo); font-style: italic; font-size: 19px; }
+
+/* Шатрын цаг (тоолуур) */
+.shatriin-tsag { max-width: 620px; margin: 56px auto 0; position: relative; padding-top: 18px; }
+.shatriin-tsag .tovch { position: absolute; top: 0; width: 22%; height: 20px; border-radius: 6px 6px 0 0; background: linear-gradient(#e7c879, #9c7a2e); }
+.shatriin-tsag .tovch.zuun   { left: 16%; top: 8px; height: 12px; background: linear-gradient(#a98839, #6d531c); }
+.shatriin-tsag .tovch.baruun { right: 16%; }
+.shatriin-tsag .bie {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px;
+  background: linear-gradient(180deg, #123f32, #072a20);
+  border: 1px solid var(--alt); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,190,.2);
+}
+.shatriin-tsag .nuur-tal { background: #020f0b; border: 1px solid rgba(217,178,90,.45); border-radius: 8px; padding: 16px 10px 14px; text-align: center; }
+.shatriin-tsag .nuur-tal.idevhtei { border-color: var(--alt); box-shadow: 0 0 0 1px var(--alt), 0 0 24px rgba(217,178,90,.25); }
+.shatriin-tsag .ner { font-size: 13px; color: var(--buudeg); }
+.shatriin-tsag .too { font: 400 clamp(30px, 6vw, 46px)/1.1 var(--useg-garchig); color: var(--alt-tsaivar); font-variant-numeric: tabular-nums; margin: 6px 0 2px; text-shadow: 0 0 18px rgba(243,220,152,.35); }
+.shatriin-tsag .negj { font-size: 13px; color: var(--buudeg); }
+
+.tovchnuud { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+/* ---------- 3. Ёслолын хөтөлбөр ---------- */
+.hutulbur { max-width: 640px; margin: 0 auto; position: relative; }
+.hutulbur::before { content: ""; position: absolute; left: 96px; top: 14px; bottom: 14px; width: 1px; background: var(--shugam); }
+.hutulbur .mur { display: grid; grid-template-columns: 70px 52px minmax(0, 1fr); align-items: center; padding: 10px 0; }
+.hutulbur .tsag { font: 400 22px var(--useg-garchig); color: var(--alt-tsaivar); text-align: right; }
+.hutulbur .durs {
+  position: relative; z-index: 1; width: 36px; height: 36px; margin: 0 auto;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--nogoon-2); border: 1px solid var(--alt); color: var(--alt); font-size: 20px;
+}
+.hutulbur b { display: block; font-weight: 500; font-size: 17px; }
+.hutulbur span { font-size: 14px; color: var(--buudeg); }
+
+/* ---------- 4. Холбоо барих ---------- */
+.holboo {
+  position: relative; max-width: 560px; margin: 0 auto; padding: 36px 24px; text-align: center;
+  background: rgba(3,21,16,.65); border: 1px solid var(--shugam);
+}
+.holboo::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(217,178,90,.18); pointer-events: none; }
+.holboo .alban { font-size: 14px; color: var(--buudeg); max-width: 380px; margin: 0 auto; }
+.holboo .hun { font: 400 28px var(--useg-garchig); color: var(--alt-tsaivar); margin: 10px 0 6px; }
+.holboo .utas { font: 400 24px/1.3 var(--useg-garchig); color: var(--alt-tsaivar); text-decoration: none; font-variant-numeric: tabular-nums; }
+.holboo .btn { margin-top: 20px; }
+
+/* ---------- 5. Хөл ---------- */
+footer { padding: 56px 0 64px; text-align: center; background: var(--nogoon-har); }
+footer .ner { font: 400 26px var(--useg-garchig); color: var(--alt-tsaivar); }
+footer p { margin: 6px 0; color: var(--buudeg); font-size: 14px; }
+footer .mend { font-family: var(--useg-gozo); font-style: italic; font-size: 24px; color: var(--alt-tsaivar); }
+
+/* ---------- 6. Хөгжмийн товч (баруун доод буланд) ---------- */
+#hugjim-tovch {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--alt); background: rgba(3,21,16,.85); color: var(--alt-tsaivar);
+  box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  opacity: 0; transform: scale(.6); pointer-events: none;
+  transition: opacity .6s, transform .6s var(--zuulun);
+}
+#hugjim-tovch.haragdana { opacity: 1; transform: none; pointer-events: auto; }
+#hugjim-tovch svg { width: 20px; height: 20px; fill: currentColor; }
+#hugjim-tovch .daguu-unt { display: none; }
+#hugjim-tovch.unt .daguu-asaa { display: none; }
+#hugjim-tovch.unt .daguu-unt { display: block; }
+/* дуу тоглож байхад зөөлөн цохилно */
+#hugjim-tovch:not(.unt)::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  border: 1px solid var(--alt); animation: tsohilt 1.8s ease-out infinite;
+}
+@keyframes tsohilt { to { transform: scale(1.5); opacity: 0; } }
+
+/* ---------- 7. Жижиг утсанд ---------- */
+@media (max-width: 640px) {
+  .hezee { grid-template-columns: 1fr; }
+  .hezee > div { padding: 22px 14px; }
+  .hezee > div + div { border-left: 0; border-top: 1px solid var(--shugam); }
+  .shatriin-tsag .bie { gap: 8px; padding: 10px; }
+}
